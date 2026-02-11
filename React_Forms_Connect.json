@@ -1,0 +1,32 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "12cb7f41-2455-46c5-9345-c5fa392131ad",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "36eb1ed9-d96f-4e46-9c66-fada1c95edfc",
+      "name": "Webhook",
+      "webhookId": "12cb7f41-2455-46c5-9345-c5fa392131ad"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "9d5e0364e10b4dd1509586edaf569f675ba4e1a6e7f9d37796bf239b21de449f"
+  }
+}

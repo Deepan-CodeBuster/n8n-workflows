@@ -1,0 +1,420 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Hello",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -336,
+        -48
+      ],
+      "id": "a93a4f3b-e9cc-4e23-b07e-cc81ddbb6696",
+      "name": "AI Agent For candidate filter"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlookTrigger",
+      "typeVersion": 1,
+      "position": [
+        -688,
+        -48
+      ],
+      "id": "42a6c8e8-fe7f-4add-86c0-1eb01c3b1aa1",
+      "name": "Microsoft Outlook Trigger",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "7gGxSd8sFBsAA7Ft",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -512,
+        -48
+      ],
+      "id": "23bc0b2c-8a46-466f-99ce-3fd86ee2fea8",
+      "name": "Collect the email data"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        192
+      ],
+      "id": "6b41a3fc-8b1d-49a0-8b61-674683be3b6d",
+      "name": "AI Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "1cpqlY2THIJ5K2D7",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -240,
+        192
+      ],
+      "id": "f5379212-a36d-4e2d-a9c7-70157eb8bdc6",
+      "name": "Model Memory"
+    },
+    {
+      "parameters": {
+        "resource": "worksheet",
+        "operation": "append",
+        "workbook": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "worksheet": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftExcel",
+      "typeVersion": 2.2,
+      "position": [
+        -32,
+        -48
+      ],
+      "id": "b33927fc-8879-45d8-9da5-c6d6358682bb",
+      "name": "Shortlisted Candidates List",
+      "credentials": {
+        "microsoftExcelOAuth2Api": {
+          "id": "w8deHet6hyZChxoI",
+          "name": "Microsoft Excel account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        144,
+        -48
+      ],
+      "id": "7dd013fb-5a00-4c85-8fa2-5e45906cdf11",
+      "name": "Send mail to HR",
+      "webhookId": "33e7ef4d-adf1-4461-b4c9-2451447d5989",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "7gGxSd8sFBsAA7Ft",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        320,
+        -48
+      ],
+      "id": "eed16a3b-c72f-466b-91d5-88279482ee17",
+      "name": "HR Approval",
+      "webhookId": "8f99ac83-ca00-4852-8f36-f1d5b5728565",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "7gGxSd8sFBsAA7Ft",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        512,
+        -48
+      ],
+      "id": "7b98b95b-2642-4267-9cba-9a26a7bda6d2",
+      "name": "AI Agent Chatbot"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        512,
+        128
+      ],
+      "id": "a6cb7b0c-6f21-4ff3-b68b-5978ea6a61b9",
+      "name": "AI Model1",
+      "credentials": {
+        "openRouterApi": {
+          "id": "1cpqlY2THIJ5K2D7",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        608,
+        128
+      ],
+      "id": "0bca5121-9575-458c-9a66-3170bffb5585",
+      "name": "Model Memory1"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.1,
+      "position": [
+        800,
+        -48
+      ],
+      "id": "416baa61-3367-4722-a32a-067a5ed7f307",
+      "name": "Candidate Chat",
+      "webhookId": "96cc439e-51a0-4079-a8b9-fe9e4ac04dd7"
+    },
+    {
+      "parameters": {
+        "chatId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftTeamsHitlTool",
+      "typeVersion": 2,
+      "position": [
+        624,
+        336
+      ],
+      "id": "18d75478-3c78-4923-a0ac-d84d85f17d35",
+      "name": "Microsoft Teams",
+      "webhookId": "1e6730e6-6b63-46ae-a631-7513bc75727c"
+    },
+    {
+      "parameters": {
+        "resource": "worksheet",
+        "operation": "append",
+        "workbook": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "worksheet": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftExcel",
+      "typeVersion": 2.2,
+      "position": [
+        1008,
+        -48
+      ],
+      "id": "d3d045e9-ce69-45a7-bf84-7150cede0e1f",
+      "name": "Final Candidates Details & Meeting ",
+      "credentials": {
+        "microsoftExcelOAuth2Api": {
+          "id": "w8deHet6hyZChxoI",
+          "name": "Microsoft Excel account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "AI Agent For candidate filter": {
+      "main": [
+        [
+          {
+            "node": "Shortlisted Candidates List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Microsoft Outlook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Collect the email data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect the email data": {
+      "main": [
+        [
+          {
+            "node": "AI Agent For candidate filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent For candidate filter",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent For candidate filter",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Shortlisted Candidates List": {
+      "main": [
+        [
+          {
+            "node": "Send mail to HR",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send mail to HR": {
+      "main": [
+        [
+          {
+            "node": "HR Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HR Approval": {
+      "main": [
+        [
+          {
+            "node": "AI Agent Chatbot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent Chatbot": {
+      "main": [
+        [
+          {
+            "node": "Candidate Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent Chatbot",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent Chatbot",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Candidate Chat": {
+      "main": [
+        [
+          {
+            "node": "Final Candidates Details & Meeting ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Microsoft Teams": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent Chatbot",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9d5e0364e10b4dd1509586edaf569f675ba4e1a6e7f9d37796bf239b21de449f"
+  }
+}
